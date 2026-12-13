@@ -19,7 +19,7 @@ ARG VERSION=dev
 ARG COMMIT=none
 RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=${VERSION} -X main.commit=${COMMIT}" -o /out/dodo ./cmd/dodo
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates tzdata wget && \
     addgroup -S dodo && adduser -S -G dodo dodo && \
     mkdir -p /data && chown dodo:dodo /data
